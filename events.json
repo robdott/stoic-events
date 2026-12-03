@@ -97,25 +97,6 @@
       "image_from": "https://www.meetup.com/stoicism/events/317462436/"
     },
     {
-      "id": "event_316797354@meetup.com",
-      "title": "Personally Interpreting Nietzsche's “Thus Spoke Zarathustra” [Session 12 of 52]",
-      "start": "2026-12-08T18:00:00-05:00",
-      "end": "2026-12-08T19:00:00-05:00",
-      "all_day": false,
-      "tz": "America/New_York",
-      "summary": "Please read ALL of the following unless you are already familiar with what we are doing! Reading/Questions for discussion appear below",
-      "description": "Please read ALL of the following unless you are already familiar with what we are doing! Reading/Questions for discussion appear below\n\nThe conceit of this Meetup, and what I expect attendees to participate in, is that it’s 1885, and the last part of what Friedrich Nietzsche thought was his “greatest gift” to humanity has just been published. A friend has given you a complete copy, and you are reading this book for the first time. You are familiar only with his previous works. This conceit means that you are coming to this book with a “beginner’s mind,” and trying to understand it for the very first time.\n\nWhat I am looking for in this series of 48 one hour sessions are your personal interpretations of what Nietzsche has to say in this [in]famous book. No interpretations made by his commentators after 1885 will be permitted. His original readers used their own minds, and you will use yours.\n\nIn order that we are literally on the same page, the only version that will be allowed is the Adrian del Caro translation published by Cambridge University in 2006, available as a free PDF here. Download it and save it somewhere for reading on a digital device. If you insist on a physical copy, try libraries, Amazon, Bookfinders, Bookshop, or a local used bookstore (if there are any left) .\n\nSession 12: On The Friend + On The Thousand And One Goals\n\nWhy is the friend described as a third thing and your best enemy?\n\nIf a people’s table of good makes them “ rule and triumph and shine, to the dread and envy of their neighbors,” is this a call to war?\n\nWhy does Zarathustra believe that “if humanity still lacks a goal, does it not also still lack – humanity itself?”",
-      "location": "Online event",
-      "sources": [
-        {
-          "group": "stoicism",
-          "url": "https://www.meetup.com/the-toronto-philosophy-meetup/events/316797354/"
-        }
-      ],
-      "image": "https://secure.meetupstatic.com/photos/event/3/b/1/0/600_537375120.jpeg",
-      "image_from": "https://www.meetup.com/the-toronto-philosophy-meetup/events/316797354/"
-    },
-    {
       "id": "event_317372917@meetup.com",
       "title": "Refusing to Feel Desperately Unhappy",
       "start": "2026-12-08T19:30:00-05:00",
@@ -127,31 +108,12 @@
       "location": "Online event",
       "sources": [
         {
-          "group": "stoicism",
+          "group": "philosophy-therapy",
           "url": "https://www.meetup.com/philosophy-therapy/events/317372917/"
         }
       ],
       "image": "https://secure.meetupstatic.com/photos/event/6/9/4/0/600_535886944.jpeg",
       "image_from": "https://www.meetup.com/philosophy-therapy/events/317372917/"
-    },
-    {
-      "id": "event_316622816@meetup.com",
-      "title": "Virtual Discussion of The Gravity of Math",
-      "start": "2026-12-10T17:30:00-05:00",
-      "end": "2026-12-10T19:00:00-05:00",
-      "all_day": false,
-      "tz": "America/New_York",
-      "summary": "A discussion of \"The Gravity of Math: How Geometry Rules the Universe\" by Steve Nadis and Shing-Tung Yau.",
-      "description": "A discussion of \"The Gravity of Math: How Geometry Rules the Universe\" by Steve Nadis and Shing-Tung Yau.\n\nThe room opens at 5:30pm and discussion starts at 5:45pm.",
-      "location": "Online event",
-      "sources": [
-        {
-          "group": "stoicism",
-          "url": "https://www.meetup.com/science-book-club-for-the-curious/events/316622816/"
-        }
-      ],
-      "image": "https://secure.meetupstatic.com/photos/event/e/1/5/5/600_466857685.jpeg",
-      "image_from": "https://www.meetup.com/science-book-club-for-the-curious/events/316622816/"
     },
     {
       "id": "event_317403421@meetup.com",
@@ -515,5 +477,5 @@
       "image_from": "https://www.meetup.com/philosophy-therapy/events/317373920/"
     }
   ],
-  "generated": "2026-12-03T23:02:13Z"
+  "generated": "2026-12-03T23:22:09Z"
 }
