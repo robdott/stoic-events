@@ -2,8 +2,8 @@ name: Sync Meetup events
 
 on:
   schedule:
-    - cron: "17 */3 * * *"
-  workflow_dispatch:
+    - cron: "17 */3 * * *"   # every 3 hours
+  workflow_dispatch:          # lets you run it by hand from the Actions tab
 
 permissions:
   contents: write
@@ -11,11 +11,17 @@ permissions:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install a headless browser
+        # Meetup's calendar feed stops at 10 events per group; the browser lets sync.py read the rest.
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
       - name: Fetch events from Meetup
         run: python sync.py
       - name: Commit if changed
