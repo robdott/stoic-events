@@ -270,7 +270,7 @@ def enrich(events, previous, from_dir):
 
 FEED_CAP = 10
 BROWSER_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
-EVENT_LINK = re.compile(r"^https?://[^/]+/[^/]+/events/(\d+)")
+EVENT_LINK = re.compile(r"^https?://[^/]+/([^/]+)/events/(\d+)")
 
 
 def event_number(url):
@@ -283,6 +283,7 @@ def discover_event_urls(group):
     from playwright.sync_api import sync_playwright
 
     found = {}
+    own = slug_of(group["url"]).lower()  # only this group's own events; the page also lists recommended events from other groups
     with sync_playwright() as p:
         browser = p.chromium.launch()
         try:
@@ -294,8 +295,8 @@ def discover_event_urls(group):
                 before = len(found)
                 for href in page.eval_on_selector_all("a[href]", "els => els.map(e => e.href)"):
                     m = EVENT_LINK.match(href)
-                    if m:
-                        found[m.group(1)] = href.split("?")[0].split("#")[0].rstrip("/") + "/"
+                    if m and m.group(1).lower() == own:
+                        found[m.group(2)] = href.split("?")[0].split("#")[0].rstrip("/") + "/"
                 try:
                     more = page.get_by_role("button", name=re.compile(r"^(show|load|see) more", re.I))
                     if more.count():
