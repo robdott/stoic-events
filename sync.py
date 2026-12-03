@@ -262,6 +262,166 @@ def enrich(events, previous, from_dir):
                 break
 
 
+# ---------- going past Meetup's 10-event calendar-feed limit ----------
+# Meetup's public iCal feed stops at FEED_CAP upcoming events per group. When a group hits that
+# number, we open its events page in a headless browser (the page loads events with JavaScript),
+# collect every event link, then read each event we don't already have from its own page.
+# Anything that goes wrong here is logged and leaves the feed results untouched.
+
+FEED_CAP = 10
+BROWSER_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+EVENT_LINK = re.compile(r"^https?://[^/]+/[^/]+/events/(\d+)")
+
+
+def event_number(url):
+    m = re.search(r"/events/(\d+)", url or "")
+    return m.group(1) if m else None
+
+
+def discover_event_urls(group):
+    """Open the group's events page, scroll until nothing new loads, return {event number: url}."""
+    from playwright.sync_api import sync_playwright
+
+    found = {}
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        try:
+            page = browser.new_page(user_agent=BROWSER_UA, viewport={"width": 1280, "height": 1600})
+            page.goto(group["url"].rstrip("/") + "/events/", wait_until="domcontentloaded", timeout=60000)
+            page.wait_for_timeout(4000)
+            quiet = 0
+            for _ in range(30):
+                before = len(found)
+                for href in page.eval_on_selector_all("a[href]", "els => els.map(e => e.href)"):
+                    m = EVENT_LINK.match(href)
+                    if m:
+                        found[m.group(1)] = href.split("?")[0].split("#")[0].rstrip("/") + "/"
+                try:
+                    more = page.get_by_role("button", name=re.compile(r"^(show|load|see) more", re.I))
+                    if more.count():
+                        more.first.click(timeout=2000)
+                except Exception:
+                    pass
+                page.mouse.wheel(0, 5000)
+                page.wait_for_timeout(1500)
+                quiet = quiet + 1 if len(found) == before else 0
+                if quiet >= 3:
+                    break
+        finally:
+            browser.close()
+    return found
+
+
+def _find_event(node, num):
+    if isinstance(node, dict):
+        if str(node.get("id")) == num and node.get("title") and node.get("dateTime"):
+            return node
+        for v in node.values():
+            hit = _find_event(v, num)
+            if hit:
+                return hit
+    elif isinstance(node, list):
+        for v in node:
+            hit = _find_event(v, num)
+            if hit:
+                return hit
+    return None
+
+
+def parse_event_page(page, num):
+    """Read one Meetup event page. Tries schema.org JSON-LD first, then Meetup's embedded page data."""
+    for m in re.finditer(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', page, re.S | re.I):
+        try:
+            data = json.loads(m.group(1))
+        except ValueError:
+            continue
+        for item in data if isinstance(data, list) else [data]:
+            if not isinstance(item, dict):
+                continue
+            kind = item.get("@type")
+            if "Event" in (kind if isinstance(kind, list) else [kind]) and item.get("name") and item.get("startDate"):
+                loc = item.get("location")
+                mode = str(item.get("eventAttendanceMode", ""))
+                return {
+                    "title": item["name"], "start": item["startDate"], "end": item.get("endDate"),
+                    "description": item.get("description") or "",
+                    "online": "OnlineEventAttendanceMode" in mode and "Mixed" not in mode,
+                    "location": loc.get("name", "") if isinstance(loc, dict) else "",
+                }
+    m = re.search(r'<script[^>]*id="__NEXT_DATA__"[^>]*>(.*?)</script>', page, re.S)
+    if m:
+        try:
+            node = _find_event(json.loads(m.group(1)), num)
+        except ValueError:
+            node = None
+        if node:
+            venue = node.get("venue")
+            return {
+                "title": node["title"], "start": node["dateTime"], "end": node.get("endTime"),
+                "description": node.get("description") or "",
+                "online": node.get("eventType") == "ONLINE",
+                "location": venue.get("name", "") if isinstance(venue, dict) else "",
+            }
+    return None
+
+
+def event_from_page(page, url, group):
+    num = event_number(url)
+    info = parse_event_page(page, num)
+    if not info:
+        return None
+    tz = zone(DEFAULT_TZ)
+    start = datetime.fromisoformat(info["start"].replace("Z", "+00:00"))
+    if start.tzinfo is None:
+        start = start.replace(tzinfo=tz)
+    end = datetime.fromisoformat(info["end"].replace("Z", "+00:00")) if info.get("end") else start + timedelta(hours=1)
+    if end.tzinfo is None:
+        end = end.replace(tzinfo=tz)
+    start, end = start.astimezone(tz), end.astimezone(tz)
+    raw_desc = info["description"]
+    desc = clean_description(raw_desc, group["name"])
+    first_para = desc.split("\n\n")[0] if desc else ""
+    return {
+        "id": f"event_{num}@meetup.com",
+        "title": info["title"].strip(),
+        "start": start.isoformat(),
+        "end": end.isoformat(),
+        "all_day": False,
+        "tz": DEFAULT_TZ,
+        "summary": shorten(first_para or desc, SUMMARY_CHARS),
+        "description": desc[:DESCRIPTION_CHARS].rstrip() + ("…" if len(desc) > DESCRIPTION_CHARS else ""),
+        "location": "Online event" if info["online"] else (info["location"] or "").strip(),
+        "sources": [{"group": group["slug"], "url": url,
+                     "cosponsor": bool(re.search(r"cosponsored with", raw_desc, re.I))}],
+    }
+
+
+def fetch_extra_events(group, feed_events):
+    """Return events that are on the group's events page but missing from its (capped) calendar feed."""
+    known = {event_number(s["url"]) for e in feed_events for s in e["sources"]}
+    urls = discover_event_urls(group)
+    if not urls:
+        raise RuntimeError("the events page showed no event links")
+    new = {n: u for n, u in urls.items() if n not in known}
+    print(f"{group['slug']}: events page lists {len(urls)} events; {len(new)} not in the feed")
+    extra = []
+    for num, url in new.items():
+        try:
+            ev = event_from_page(fetch(url), url, group)
+        except Exception as exc:
+            print(f"WARNING {group['slug']}: couldn't read {url}: {exc}", file=sys.stderr)
+            continue
+        time.sleep(0.5)
+        if ev:
+            extra.append(ev)
+        else:
+            print(f"WARNING {group['slug']}: couldn't find date/title on {url}", file=sys.stderr)
+    print(f"{group['slug']}: added {len(extra)} events from the events page")
+    if new and not extra:
+        raise RuntimeError("found extra events but couldn't read any of them")
+    return extra
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--from-dir", help="read <slug>.ics files from this folder instead of fetching")
@@ -282,7 +442,7 @@ def main():
         except Exception:
             previous = []
 
-    collected, failed = [], set()
+    collected, failed, incomplete = [], set(), set()
     for g in groups:
         try:
             if args.from_dir:
@@ -293,6 +453,14 @@ def main():
                 raise ValueError("response was not an iCal feed")
             found = build_events(text, g)
             print(f"{g['slug']}: {len(found)} events")
+            if len(found) >= FEED_CAP:
+                # The feed is probably cut off at FEED_CAP events, so look for the rest on the events page.
+                try:
+                    found.extend(fetch_extra_events(g, found))
+                except Exception as exc:
+                    print(f"WARNING {g['slug']}: couldn't look past the feed's {FEED_CAP}-event limit: {exc}",
+                          file=sys.stderr)
+                    incomplete.add(g["slug"])
             collected.extend(found)
         except Exception as exc:  # keep going; one bad group shouldn't blank the page
             print(f"WARNING {g['slug']}: {exc}", file=sys.stderr)
@@ -304,10 +472,11 @@ def main():
 
     events = merge(collected)
 
-    # For a group whose feed failed, keep what we knew last time.
+    # For a group whose feed failed (or whose extra events couldn't be looked up), keep what we knew last time.
+    carry = failed | incomplete
     seen = {dedupe_key(e) for e in events}
     for old in previous:
-        if any(s["group"] in failed for s in old.get("sources", [])) and dedupe_key(old) not in seen:
+        if any(s["group"] in carry for s in old.get("sources", [])) and dedupe_key(old) not in seen:
             events.append(old)
 
     now = datetime.now(timezone.utc)
