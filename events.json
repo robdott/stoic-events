@@ -135,6 +135,25 @@
       "image_from": "https://www.meetup.com/stoicism/events/317664158/"
     },
     {
+      "id": "event_317769344@meetup.com",
+      "title": "General Semantics 101: Reports, Inferences, Judgments",
+      "start": "2026-12-18T20:00:00-05:00",
+      "end": "2026-12-18T21:30:00-05:00",
+      "all_day": false,
+      "tz": "America/New_York",
+      "summary": "General Semantics is a practice of becoming aware of how we use language and abstraction, and of noticing the gap between our words and the reality they describe. It's best known for the idea that \"the map is not the territory\": our words…",
+      "description": "General Semantics is a practice of becoming aware of how we use language and abstraction, and of noticing the gap between our words and the reality they describe. It's best known for the idea that \"the map is not the territory\": our words, labels, and beliefs are representations, not the things themselves. Like Stoicism, it's a practice of learning to pause and examine your habitual reactions before acting on them.\n\nWe're working through S.I. Hayakawa's classic Language in Thought and Action (5th edition), one chapter per week. No prior reading needed, and you can join any week.\n\nChapter 3, \"Reports, Inferences, Judgments,\" teaches a skill you can use immediately: telling apart what we observe, what we conclude from it, and how we feel about it. A statement like \"Mary lied to us\" sounds like a fact, but it blends an inference about what she knew with a judgment of what she did. Hayakawa shows how snarl-words and purr-words reveal the speaker's feelings more than the subject, and how even a careful description can be slanted by what it includes and leaves out. We'll practice spotting the difference in the news, in arguments, and in our own thinking.\n\nIf you'd like to read or listen ahead, here's the links: Audio/Text\n\nFormat: I'll introduce a few key ideas from General Semantics, then we'll listen to the chapter together (about 25 minutes), then we'll discuss with prompts to get us started.",
+      "location": "Online event",
+      "sources": [
+        {
+          "group": "stoicism",
+          "url": "https://www.meetup.com/stoicism/events/317769344/"
+        }
+      ],
+      "image": "https://secure.meetupstatic.com/photos/event/5/0/0/0/600_537320480.jpeg",
+      "image_from": "https://www.meetup.com/stoicism/events/317769344/"
+    },
+    {
       "id": "event_317664301@meetup.com",
       "title": "Sunday Stoa #143",
       "start": "2026-12-20T16:00:00-05:00",
@@ -382,5 +401,5 @@
       "image_from": "https://www.meetup.com/philosophy-therapy/events/317373920/"
     }
   ],
-  "generated": "2026-12-09T06:00:12Z"
+  "generated": "2026-12-10T14:39:33Z"
 }
