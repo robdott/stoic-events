@@ -21,25 +21,6 @@
   ],
   "events": [
     {
-      "id": "event_317628028@meetup.com",
-      "title": "Sunday Stoa #142",
-      "start": "2026-12-13T16:00:00-05:00",
-      "end": "2026-12-13T19:00:00-05:00",
-      "all_day": false,
-      "tz": "America/New_York",
-      "summary": "If you're interested in going deeper than just the intro classes and exploring the community side of Stoicism, please join us for Sunday Stoa.",
-      "description": "If you're interested in going deeper than just the intro classes and exploring the community side of Stoicism, please join us for Sunday Stoa.\n\nWe begin at 4:00 PM (ET) with 10 minutes of Stoic breath meditation followed by 15 minutes of writing practice.\nAt 4:30 PM, we move into introductions and social time.\nAround 5:00 PM, we’ll listen to selections from the original Stoic texts and then discuss the ideas they present.\n\nThis week, we’ll be listening to Letters 63 and 64 from Seneca’s Letters from a Stoic: On grief for lost friends and On the philosopher's task.\n\nHere's the text and video if you’d like to check them out beforehand:\n\nLetter 63\nText: https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_63\nVideo: https://youtu.be/RZlLK9Rz2J8\n\nLetter 64\nText: https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_64\nVideo: https://youtu.be/X_6FPSHZOVY\n\nCome for the whole thing or join us whenever it works best for you. See you Sunday!",
-      "location": "Online event",
-      "sources": [
-        {
-          "group": "stoicism",
-          "url": "https://www.meetup.com/stoicism/events/317628028/"
-        }
-      ],
-      "image": "https://secure.meetupstatic.com/photos/event/b/f/6/9/600_533269001.jpeg",
-      "image_from": "https://www.meetup.com/stoicism/events/317628028/"
-    },
-    {
       "id": "event_317664091@meetup.com",
       "title": "Stoicism 101: Week 7 - Anger",
       "start": "2026-12-14T19:30:00-05:00",
@@ -363,5 +344,5 @@
       "image_from": "https://www.meetup.com/philosophy-therapy/events/317373920/"
     }
   ],
-  "generated": "2026-12-12T02:40:04Z"
+  "generated": "2026-12-14T01:10:13Z"
 }
