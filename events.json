@@ -21,25 +21,6 @@
   ],
   "events": [
     {
-      "id": "event_317664301@meetup.com",
-      "title": "Sunday Stoa #143",
-      "start": "2026-12-20T16:00:00-05:00",
-      "end": "2026-12-20T19:00:00-05:00",
-      "all_day": false,
-      "tz": "America/New_York",
-      "summary": "If you're interested in going deeper than just the intro classes and exploring the community side of Stoicism, please join us for Sunday Stoa.",
-      "description": "If you're interested in going deeper than just the intro classes and exploring the community side of Stoicism, please join us for Sunday Stoa.\n\nWe begin at 4:00 PM (ET) with 10 minutes of Stoic breath meditation followed by 15 minutes of writing practice.\nAt 4:30 PM, we move into introductions and social time.\nAround 5:00 PM, we’ll listen to selections from the original Stoic texts and then discuss the ideas they present.\n\nThis week, we’ll be listening to Letter 65 from Seneca’s Letters from a Stoic: On the first cause.\n\nHere's the text and video if you’d like to check them out beforehand:\n\nLetter 65\nText: https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_65\nVideo: https://youtu.be/gY6LNMre4C8\n\nCome for the whole thing or join us whenever it works best for you. See you Sunday!",
-      "location": "Online event",
-      "sources": [
-        {
-          "group": "stoicism",
-          "url": "https://www.meetup.com/stoicism/events/317664301/"
-        }
-      ],
-      "image": "https://secure.meetupstatic.com/photos/event/b/f/6/9/600_533269001.jpeg",
-      "image_from": "https://www.meetup.com/stoicism/events/317664301/"
-    },
-    {
       "id": "event_317664230@meetup.com",
       "title": "Stoicism 101: Week 8 - The Right Way to Give",
       "start": "2026-12-21T19:30:00-05:00",
@@ -268,5 +249,5 @@
       "image_from": "https://www.meetup.com/philosophy-therapy/events/317373920/"
     }
   ],
-  "generated": "2026-12-19T09:23:15Z"
+  "generated": "2026-12-21T00:29:22Z"
 }
