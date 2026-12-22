@@ -21,25 +21,6 @@
   ],
   "events": [
     {
-      "id": "event_317664230@meetup.com",
-      "title": "Stoicism 101: Week 8 - The Right Way to Give",
-      "start": "2026-12-21T19:30:00-05:00",
-      "end": "2026-12-21T20:30:00-05:00",
-      "all_day": false,
-      "tz": "America/New_York",
-      "summary": "Join us for an evening of Stoic philosophy and discussion. We'll kick off the event with a short presentation exploring one of the core ideas of Stoicism, focusing on its real-world application with some practices drawn from the texts.…",
-      "description": "Join us for an evening of Stoic philosophy and discussion. We'll kick off the event with a short presentation exploring one of the core ideas of Stoicism, focusing on its real-world application with some practices drawn from the texts. Following the presentation, we'll break into smaller groups for a lightly-facilitated discussion about the topic.\n\nThis week, we’ll be discussing benefits, gratitude, and the right way to give and receive. We'll talk about why, who, and how to help, in ways which enrich the lives of both the giver and the receiver, and why becoming skilled at the art of generosity is crucial of achieving peace of mind.\n\nHere's the video we'll be watching: https://youtu.be/G1nM9UCJCIs?si=K0ad3ZM_lVEdVASQ&t=8922\n\nAnd here's the text, along with the rest of the resources for the course: https://docs.google.com/document/d/1-6r2KFyv7f-vChnX-9eKovdFsQ6DYoc_CV5RZtJb9XA/edit?usp=sharing\n\nThanks so much for your interest, and please remember:\n\n\"There is no such thing as good or bad fortune for the individual; we live in common. And no one can live happily who has regard to himself alone and transforms everything into a question of his own utility; you must live for your neighbor, if you would live for yourself.\" - Seneca, Letters from a Stoic, Letter 48",
-      "location": "Online event",
-      "sources": [
-        {
-          "group": "stoicism",
-          "url": "https://www.meetup.com/stoicism/events/317664230/"
-        }
-      ],
-      "image": "https://secure.meetupstatic.com/photos/event/c/3/5/4/600_535310004.jpeg",
-      "image_from": "https://www.meetup.com/stoicism/events/317664230/"
-    },
-    {
       "id": "event_317373350@meetup.com",
       "title": "How to Feel Frustrated but Not Depressed or Enraged",
       "start": "2026-12-22T19:30:00-05:00",
@@ -249,5 +230,5 @@
       "image_from": "https://www.meetup.com/philosophy-therapy/events/317373920/"
     }
   ],
-  "generated": "2026-12-21T00:29:22Z"
+  "generated": "2026-12-22T02:43:35Z"
 }
