@@ -97,6 +97,25 @@
       "image_from": "https://www.meetup.com/stoicism/events/317664260/"
     },
     {
+      "id": "event_318049283@meetup.com",
+      "title": "General Semantics 101: Contexts",
+      "start": "2027-01-08T20:00:00-05:00",
+      "end": "2027-01-08T21:30:00-05:00",
+      "all_day": false,
+      "tz": "America/New_York",
+      "summary": "General Semantics is a practice of becoming aware of how we use language and abstraction, and of noticing the gap between our words and the reality they describe. It's best known for the idea that \"the map is not the territory\": our words…",
+      "description": "General Semantics is a practice of becoming aware of how we use language and abstraction, and of noticing the gap between our words and the reality they describe. It's best known for the idea that \"the map is not the territory\": our words, labels, and beliefs are representations, not the things themselves. Like Stoicism, it's a practice of learning to pause and examine your habitual reactions before acting on them.\n\nWe're working through S.I. Hayakawa's classic Language in Thought and Action (5th edition), one chapter per week. No prior reading needed, and you can join any week.\n\nChapter 4, \"Contexts,\" asks how words actually get their meaning. Hayakawa argues that we learn meaning from the situations words appear in, not from dictionaries, which record how words have been used rather than dictate what they must mean. He introduces extensional meaning (what a word points to in the world) and intensional meaning (what it suggests in our heads), and makes the case that no word ever means exactly the same thing twice. We'll explore why so many arguments are really about words, and what changes when we pay attention to context.\n\nIf you'd like to read or listen ahead, here's the links: Audio/Text\n\nFormat: I'll introduce a few key ideas from General Semantics, then we'll listen to the chapter together (about 25 minutes), then we'll discuss with prompts to get us started.",
+      "location": "Online event",
+      "sources": [
+        {
+          "group": "stoicism",
+          "url": "https://www.meetup.com/stoicism/events/318049283/"
+        }
+      ],
+      "image": "https://secure.meetupstatic.com/photos/event/5/0/0/0/600_537320480.jpeg",
+      "image_from": "https://www.meetup.com/stoicism/events/318049283/"
+    },
+    {
       "id": "event_318024229@meetup.com",
       "title": "Sunday Stoa #146",
       "start": "2027-01-10T16:00:00-05:00",
@@ -344,5 +363,5 @@
       "image_from": "https://www.meetup.com/stoicism/events/318024341/"
     }
   ],
-  "generated": "2026-12-30T23:49:11Z"
+  "generated": "2027-01-01T23:54:57Z"
 }
